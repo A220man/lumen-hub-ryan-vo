@@ -88,9 +88,9 @@ async def schema_health_check() -> dict:
         return {
             "status": "degraded",
             "schema_security": {
-                "pg_pgrst_no_exposed_schemas": True,
+                "pg_pgrst_no_exposed_schemas": False,
                 "pg_pgrst_schema": False,
-                "detail": "pg_pgrst.no_exposed_schemas function exists but the pg_pgrst schema namespace is missing - schema security may be compromised",
+                "detail": "pg_pgrst.no_exposed_schemas function exists but the pg_pgrst schema namespace is missing - schema security cannot be guaranteed without the schema",
             },
         }
     else:
