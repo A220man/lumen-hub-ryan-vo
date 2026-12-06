@@ -51,7 +51,7 @@ Tests: `backend/tests/test_sms_templates.py`, `frontend/src/__tests__/SMSTemplat
 
 ### project-health-monitoring — Postgres project health monitoring (Issue #40617)
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Detect missing pg_pgrst_no_exposed_schemas
