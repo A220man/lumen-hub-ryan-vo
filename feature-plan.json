@@ -82,7 +82,7 @@
     {
       "id": "project-health-monitoring",
       "title": "Postgres project health monitoring (Issue #40617)",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Detect missing pg_pgrst_no_exposed_schemas",
         "Auto-create required schemas on project init",
