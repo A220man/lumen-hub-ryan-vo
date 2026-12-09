@@ -61,6 +61,10 @@ class Settings(BaseSettings):
     smtp_sender_email: Optional[str] = None
     smtp_sender_name: str = "Lumen Hub"
 
+    # Office 365 / Outlook specific
+    smtp_office365: bool = False
+    smtp_tls_version: str = "TLSv1.2"  # Minimum TLS version; Office 365 requires TLS 1.2+
+
     # LLM (optional)
     llm_api_key: Optional[str] = None
     llm_provider: str = "openai-compatible"
@@ -81,6 +85,20 @@ class Settings(BaseSettings):
     @property
     def effective_oidc_jwks_url(self) -> str:
         return self.oidc_jwks_url or f"{self.effective_oidc_issuer_url}/protocol/openid-connect/certs"
+
+    @property
+    def is_office365(self) -> bool:
+        """Check if Office 365/Optimal SMTP configuration is enabled."""
+        return self.smtp_office365
+
+    @property
+    def effective_smtp_timeout(self) -> int:
+        """Get effective SMTP timeout, increased for Office 365."""
+        timeout = self.smtp_timeout
+        if self.smtp_office365:
+            # Office 365 may need longer timeouts for relay
+            return max(timeout, 60)
+        return timeout
 
 
 @lru_cache

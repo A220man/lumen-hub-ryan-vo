@@ -98,14 +98,20 @@
     {
       "id": "smtp-office365-support",
       "title": "Custom SMTP with Office 365/Outlook support (Issue #34425)",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "TLS 1.2+ configuration for Office 365",
         "Connection timeout handling",
         "Test email sending works"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/core/config.py - smtp_office365, smtp_tls_version properties",
+        "backend/app/core/email.py - send_email utility",
+        "backend/app/api/email.py - email sending endpoints"
+      ],
+      "tests": [
+        "backend/tests/test_email.py"
+      ]
     }
   ]
 }
