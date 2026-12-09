@@ -64,10 +64,14 @@ Tests: `backend/tests/test_health.py::test_schema_health_check`
 
 ### smtp-office365-support — Custom SMTP with Office 365/Outlook support (Issue #34425)
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - TLS 1.2+ configuration for Office 365
 - Connection timeout handling
 - Test email sending works
+
+Implementation: `backend/app/core/config.py - smtp_office365, smtp_tls_version properties`, `backend/app/core/email.py - send_email utility`, `backend/app/api/email.py - email sending endpoints`
+
+Tests: `backend/tests/test_email.py`
 
