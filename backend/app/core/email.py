@@ -16,12 +16,12 @@ def _create_ssl_context(tls_version: str) -> ssl.SSLContext:
     context = ssl.create_default_context()
     if tls_version == "TLSv1.2":
         # TLSv1.2 is the minimum for Office 365
-        context.minimum_version = ssl.TLSVersion.TLSv12
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
     elif tls_version == "TLSv1.3":
-        context.minimum_version = ssl.TLSVersion.TLSv13
+        context.minimum_version = ssl.TLSVersion.TLSv1_3
     else:
         # Fallback: allow TLS 1.2+
-        context.minimum_version = ssl.TLSVersion.TLSv12
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
     return context
 
 

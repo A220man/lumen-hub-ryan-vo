@@ -41,10 +41,7 @@ async def send_test_email(
 
     Supports Office 365/TLS 1.2+ configuration.
     """
-    # If Office 365 is enabled, ensure TLS is forced
-    if settings.smtp_office365:
-        # Office 365 requires TLS 1.2+; we trust the config handles this
-        pass
+    # Office 365/TLS 1.2+ configuration is handled by _get_smtp_config
 
     try:
         result = await send_email(
